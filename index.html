@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adam Alnadi | Portfolio</title>
+<meta name="description" content="Adam Alnadi, Electrical Engineering student at CCNY. Projects in building-IoT networks, robotics and analog electronics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, confident, easy to skim; one idea per screen, like a product page
+   IDEA: each project is a centred scroll sequence: picture on top, one caption below it
+   PICTURE: the network working step by step; the robot assembling from its parts
+   COLOUR and TYPE: white sheet, black ink, signal red accent, one grey; Archivo wide 800 titles
+   LAYOUT: strict left edge for text sections, centred stages for the sequences */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f2f2f2);
+  --mute:light-dark(#3f3f3f,#c4c4c4);--line:light-dark(#dcdcdc,#2e2e2e);
+  --soft:light-dark(#f5f5f5,#171717);--part:light-dark(#e6e6e6,#2a2a2a);--red:#e4002b;--glow:#ffc800}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(56px,8vw,120px) max(5vw,20px)}
+h1,h2,h3,.wide{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;font-weight:800}
+h1,h2,h3{line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(46px,7vw,80px);letter-spacing:-.01em}
+h2{font-size:clamp(34px,4.6vw,52px)}
+h3{font-size:clamp(26px,3vw,34px)}
+p{margin:0 0 16px;max-width:62ch}
+
+nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:3px solid var(--ink)}
+nav .wrap{display:flex;align-items:center;gap:26px;padding:12px max(5vw,20px)}
+nav .me{margin-right:auto;text-decoration:none;font-size:17px}
+nav a.l{text-decoration:none;color:var(--mute);font-weight:500;font-size:16px;padding:8px 0}
+nav a.l:hover,nav a.l:focus-visible{color:var(--ink)}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(32px,5vw,72px);align-items:center}
+.kick{color:var(--red);font-weight:600;font-size:17px;margin-bottom:16px}
+.lede{font-size:clamp(19px,1.7vw,22px);color:var(--mute);margin-top:24px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:2px solid var(--ink);font-weight:600;font-size:16px;text-decoration:none;background:var(--bg)}
+.btn.p{background:var(--ink);color:var(--bg)}
+.btn:hover{border-color:var(--red)}.btn.p:hover{background:var(--red);border-color:var(--red);color:#fff}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.photo{position:relative;justify-self:center;width:min(100%,340px);aspect-ratio:1}
+.photo img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid var(--ink);position:relative}
+.photo::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--red);transform:translate(14px,14px)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:36px;padding-top:20px;border-top:1px solid var(--line);font-size:16px;color:var(--mute)}
+.facts b{color:var(--ink)}
+
+/* section + project heads */
+.sec-h{border-top:6px solid var(--ink);padding-top:22px;margin-bottom:clamp(36px,5vw,64px)}
+.sec-h p{color:var(--mute);margin:12px 0 0}
+.proj-head{display:flex;gap:clamp(18px,3vw,32px);align-items:flex-start}
+.num{font-size:clamp(64px,8vw,104px);line-height:.82;color:var(--red);flex:none}
+.meta{color:var(--mute);font-size:16px;margin-top:12px}
+
+/* scroll sequences */
+.scene{position:relative}
+.scene.bot{height:240vh}
+.stage{position:sticky;top:60px;height:calc(100vh - 60px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.4vh,28px);padding:16px max(5vw,20px)}
+.pic{position:relative;width:min(100%,960px);flex:1 1 auto;max-height:58vh;min-height:220px}
+.pic svg{position:absolute;inset:0;width:100%;height:100%}
+.cadnote{position:absolute;right:0;bottom:0;font-size:13px;color:var(--mute);opacity:0}
+.cap{position:relative;width:min(100%,640px);text-align:center;min-height:9.5em}
+.c{position:absolute;inset:0 0 auto;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s}
+.c.on{opacity:1;transform:none}
+.c .k{color:var(--red);font-weight:600;font-size:15px;margin-bottom:6px}
+.c h4{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;font-weight:800;font-size:clamp(24px,2.6vw,32px);line-height:1.1;margin:0 0 10px;text-wrap:balance}
+.c p{color:var(--mute);margin:0 auto;font-size:17px}
+.demo .stage{position:static;height:auto;padding-top:clamp(24px,4vw,48px);padding-bottom:0}
+.demo .pic{flex:none;max-height:none;aspect-ratio:9/5;min-height:0}
+.demo .cap{min-height:8.5em}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.tabs button{all:unset;cursor:pointer;position:relative;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;font-size:15px;font-weight:600;color:var(--mute);border:1px solid var(--line);overflow:hidden}
+.tabs button i{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--red)}
+.tabs button.on{color:var(--ink);border-color:var(--ink)}
+.tabs button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.tabs .pp{border-style:dashed}
+.dots{display:flex;gap:8px}.dots i{width:28px;height:4px;background:var(--line)}.dots i.on{background:var(--red)}
+.lbl{transition:opacity .2s}
+
+/* after-sequence details */
+.after{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,72px);align-items:start}
+.stats{display:flex;flex-wrap:wrap;gap:16px 48px}
+.stat b{display:block;font-size:clamp(34px,4vw,46px);line-height:1.05;white-space:nowrap}
+.stat span{font-size:15px;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.tags span{font-size:14px;padding:5px 12px;border:1px solid var(--line);border-radius:99px;color:var(--mute)}
+.vid{border:2px solid var(--ink);background:#111;aspect-ratio:16/9;position:relative}
+.vid button{all:unset;cursor:pointer;position:absolute;inset:0;display:grid;place-items:center;color:#fff;background:radial-gradient(circle at 50% 45%,#2a2a2a,#0b0b0b)}
+.vid .pl{width:78px;height:78px;border-radius:50%;background:var(--red);display:grid;place-items:center;transition:transform .2s}
+.vid button:hover .pl{transform:scale(1.07)}
+.vid .vc{position:absolute;left:16px;bottom:12px;font-size:15px;color:#ddd}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vlink{display:inline-block;margin-top:12px;font-size:15px;color:var(--mute)}
+.pts{list-style:none;margin:0;padding:0;display:grid;gap:24px}
+.pts li{padding-left:22px;border-left:3px solid var(--line)}
+.pts b{display:block;font-size:19px;margin-bottom:4px}
+.pts span{color:var(--mute)}
+
+.about .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px)}
+.about h3{font-size:22px;margin-bottom:16px;padding-top:14px;border-top:3px solid var(--ink)}
+.about dl{margin:0}.about dt{font-weight:600}.about dd{margin:0 0 18px;color:var(--mute);font-size:17px}
+.about .red{color:var(--red);font-weight:600}
+.contact{background:var(--ink);color:var(--bg)}
+.contact .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;align-items:end}
+.contact p{color:light-dark(#c9c9c9,#4a4a4a)}
+.contact .btn{border-color:var(--bg);background:transparent;color:var(--bg)}
+.contact .btn.p{background:var(--red);border-color:var(--red);color:#fff}
+.contact .mail{font-size:clamp(20px,2.6vw,28px);font-weight:600;overflow-wrap:anywhere}
+footer{padding:20px max(5vw,20px);font-size:14px;color:var(--mute)}
+
+@media(max-width:900px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr)}
+  .photo{order:-1;width:180px;justify-self:start}
+  .after,.about .grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:560px){
+  body{font-size:17px}nav .l.x{display:none}nav .wrap{gap:18px}
+  .stage{top:56px;height:calc(100vh - 56px)}
+  .pic{max-height:46vh}.cap{min-height:11em}.c p{font-size:16px}
+  .num{font-size:60px}
+  .sm-hide{display:none}
+  .demo .cap{min-height:12em}.tabs button{padding:0 12px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.c{transition:none}.pk{display:none}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="me wide" href="#top">Adam Alnadi</a>
+  <a class="l" href="#projects">Projects</a>
+  <a class="l x" href="#lab">Lab work</a>
+  <a class="l x" href="#about">About</a>
+  <a class="l" href="#contact">Contact</a>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div>
+    <div class="kick">Electrical Engineering · The City College of New York</div>
+    <h1>Adam Alnadi</h1>
+    <p class="lede">I design and test the systems that make buildings connected: networks, building-IoT controls and electronics. I'm looking for a Summer 2027 internship in technical sales, building systems or telecom.</p>
+    <div class="btns">
+      <a class="btn p" href="#projects">See my projects</a>
+      <a class="btn" href="Adam_Alnadi_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+      <a class="btn" href="https://www.linkedin.com/in/adam-alnadi-112572253" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <div class="facts"><span><b>Graduating</b> Dec 2027</span><span><b>Based in</b> Queens, NY</span><span><b>Languages</b> English, Arabic</span></div>
+  </div>
+  <div class="photo"><img src="headshot.jpg" alt="Portrait of Adam Alnadi"></div>
+</div></header>
+
+<main>
+<section class="band" id="projects" style="padding-top:clamp(24px,4vw,56px);padding-bottom:0"><div class="wrap">
+  <div class="sec-h"><h2>Engineering projects</h2><p>Scroll through each one, then watch the demo.</p></div>
+  <div class="proj-head" id="network">
+    <div class="num wide">01</div>
+    <div><h3>Smart-Office Network &amp; Building-IoT Controls</h3><div class="meta">Solo project · Cisco Packet Tracer · September 2026</div></div>
+  </div>
+</div></section>
+
+<!-- NETWORK SEQUENCE -->
+<section class="demo net" id="net" aria-label="How the smart-office network works, in four steps">
+  <div class="stage">
+    <div class="pic">
+      <svg id="nsvg" viewBox="0 0 900 500" aria-hidden="true">
+        <defs>
+          <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="currentColor" stroke-opacity=".07"/></pattern>
+          <path id="rA" d="M135 270 V200 H450 V96 V200 H660 V270"/>
+          <path id="rB" d="M660 270 V200 H450 V96 V200 H135 V270"/>
+          <path id="gOk" d="M345 270 V200 H450 V96 V200 H660 V270"/>
+          <path id="gNo" d="M345 270 V244"/>
+          <radialGradient id="glow"><stop offset="0" stop-color="var(--glow)" stop-opacity=".9"/><stop offset="1" stop-color="var(--glow)" stop-opacity="0"/></radialGradient>
+        </defs>
+        <g style="color:var(--ink)">
+          <rect width="900" height="500" fill="url(#grid)"/>
+          <!-- wires, drawn in -->
+          <path class="wire" d="M450 76 V100" stroke="currentColor" stroke-width="3" fill="none" pathLength="1"/>
+          <path class="wire" d="M450 140 V200 H135 V270 M450 200 H870" stroke="currentColor" stroke-width="3" fill="none" pathLength="1" style="display:none"/>
+          <path class="wire" d="M450 140 V200" stroke="currentColor" stroke-width="3" fill="none" pathLength="1"/>
+          <path class="wire" d="M450 200 H135 V270" stroke="currentColor" stroke-width="3" fill="none" pathLength="1"/>
+          <path class="wire" d="M450 200 H345 V270" stroke="currentColor" stroke-width="3" fill="none" pathLength="1"/>
+          <path class="wire" d="M450 200 H555 V270" stroke="currentColor" stroke-width="3" fill="none" pathLength="1"/>
+          <path class="wire" d="M450 200 H765 V270" stroke="currentColor" stroke-width="3" fill="none" pathLength="1"/>
+          <!-- router + switch -->
+          <g class="nd">
+            <rect x="380" y="36" width="140" height="40" fill="var(--bg)" stroke="currentColor" stroke-width="3"/>
+            <text x="450" y="62" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">Router</text>
+          </g>
+          <g class="nd">
+            <rect x="340" y="100" width="220" height="40" fill="currentColor"/>
+            <text x="450" y="126" text-anchor="middle" font-size="15" font-weight="700" fill="var(--bg)">Core switch · 802.1Q trunk</text>
+          </g>
+          <!-- VLANs -->
+          <g class="nd vl" font-size="15" text-anchor="middle">
+            <rect x="55" y="270" width="160" height="62" fill="var(--bg)" stroke="currentColor" stroke-width="2.5"/>
+            <text x="135" y="296" font-weight="700" fill="currentColor">Employees</text><text x="135" y="317" fill="var(--mute)" font-size="13">VLAN 10</text>
+          </g>
+          <g class="nd vl" font-size="15" text-anchor="middle">
+            <rect x="265" y="270" width="160" height="62" fill="var(--bg)" stroke="currentColor" stroke-width="2.5"/>
+            <text x="345" y="296" font-weight="700" fill="currentColor">Guests</text><text x="345" y="317" fill="var(--mute)" font-size="13">VLAN 20</text>
+          </g>
+          <g class="nd vl" font-size="15" text-anchor="middle">
+            <rect x="475" y="270" width="160" height="62" fill="var(--bg)" stroke="currentColor" stroke-width="2.5"/>
+            <text x="555" y="296" font-weight="700" fill="currentColor">Shared services</text><text x="555" y="317" fill="var(--mute)" font-size="13">VLAN 30</text>
+          </g>
+          <g class="nd vl" font-size="15" text-anchor="middle">
+            <rect x="685" y="270" width="160" height="62" fill="var(--bg)" stroke="currentColor" stroke-width="2.5"/>
+            <text x="765" y="296" font-weight="700" fill="currentColor">Building IoT</text><text x="765" y="317" fill="var(--mute)" font-size="13">VLAN 40</text>
+          </g>
+          <!-- devices -->
+          <g class="nd dev" stroke="currentColor" stroke-width="2.5" fill="var(--bg)">
+            <line x1="135" y1="332" x2="135" y2="362"/>
+            <rect x="92" y="362" width="38" height="28" rx="2"/><rect x="140" y="362" width="38" height="28" rx="2"/>
+            <path d="M104 398 h14 M152 398 h14"/>
+          </g>
+          <g class="nd dev" stroke="currentColor" stroke-width="2.5" fill="var(--bg)">
+            <line x1="345" y1="332" x2="345" y2="362"/>
+            <rect x="322" y="362" width="46" height="28" rx="2"/><path d="M314 396 h62"/>
+          </g>
+          <g class="nd dev" stroke="currentColor" stroke-width="2.5" fill="var(--bg)">
+            <line x1="555" y1="332" x2="555" y2="358"/>
+            <rect x="528" y="358" width="54" height="16" rx="2"/><rect x="528" y="378" width="54" height="16" rx="2"/>
+            <circle cx="538" cy="366" r="2" fill="currentColor"/><circle cx="538" cy="386" r="2" fill="currentColor"/>
+          </g>
+          <g class="nd dev" stroke="currentColor" stroke-width="2.5" fill="var(--bg)">
+            <path d="M765 332 V350 M735 350 H805 M735 350 V364 M805 350 V364"/>
+            <rect x="718" y="364" width="34" height="26" rx="4"/>
+            <circle id="bulbGlow" cx="805" cy="384" r="44" fill="url(#glow)" stroke="none" opacity="0"/>
+            <circle id="bulb" cx="805" cy="380" r="15"/>
+            <path d="M799 395 h12 v6 h-12z"/>
+          </g>
+          <g class="nd dev" font-size="12" fill="var(--mute)" text-anchor="middle">
+            <text x="735" y="410">Motion sensor</text><text x="805" y="422">Light</text>
+          </g>
+          <!-- DHCP badges (step 2) -->
+          <g id="dhcp" opacity="0" font-size="11" font-weight="700" text-anchor="middle">
+            <g><rect x="183" y="262" width="44" height="18" rx="9" fill="var(--red)"/><text x="205" y="275" fill="#fff">DHCP</text></g>
+            <g><rect x="393" y="262" width="44" height="18" rx="9" fill="var(--red)"/><text x="415" y="275" fill="#fff">DHCP</text></g>
+            <g><rect x="603" y="262" width="44" height="18" rx="9" fill="var(--red)"/><text x="625" y="275" fill="#fff">DHCP</text></g>
+            <g><rect x="813" y="262" width="44" height="18" rx="9" fill="var(--red)"/><text x="835" y="275" fill="#fff">DHCP</text></g>
+          </g>
+          <!-- routing packets (step 2) -->
+          <g id="pkRoute" class="pk" opacity="0">
+            <rect x="-7" y="-7" width="14" height="14" fill="currentColor"><animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#rA"/></animateMotion></rect>
+            <rect x="-7" y="-7" width="14" height="14" fill="var(--red)"><animateMotion dur="3.4s" begin="-1.7s" repeatCount="indefinite"><mpath href="#rB"/></animateMotion></rect>
+          </g>
+          <!-- person + motion (step 3) -->
+          <g id="person" opacity="0" fill="currentColor">
+            <circle cx="0" cy="402" r="9"/><path d="M-11 470 l4 -42 h14 l4 42 h-8 l-3 -26 l-3 26z"/><rect x="-10" y="414" width="20" height="18" rx="6"/>
+          </g>
+          <g id="waves" opacity="0" fill="none" stroke="var(--red)" stroke-width="2.5">
+            <path d="M700 380 a20 20 0 0 0 0 -24"/><path d="M690 388 a32 32 0 0 0 0 -40"/>
+          </g>
+          <!-- ACL gate (step 4) -->
+          <g id="pkAcl" class="pk" opacity="0">
+            <rect x="-7" y="-7" width="14" height="14" fill="currentColor"><animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#gOk"/></animateMotion></rect>
+            <rect x="-7" y="-7" width="14" height="14" fill="var(--red)"><animateMotion dur="1.1s" repeatCount="indefinite"><mpath href="#gNo"/></animateMotion></rect>
+          </g>
+          <g id="acl" opacity="0">
+            <rect x="318" y="222" width="54" height="26" fill="var(--red)"/>
+            <text x="345" y="240" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">ACL</text>
+          </g>
+          <g id="deny" opacity="0">
+            <rect x="20" y="20" width="150" height="58" fill="var(--bg)" stroke="var(--red)" stroke-width="2.5"/>
+            <text x="34" y="44" font-size="13" fill="var(--mute)">Denied by ACL</text>
+            <text id="denyN" x="34" y="70" font-size="24" font-weight="800" fill="var(--red)">0</text>
+            <text x="380" y="242" font-size="13" fill="var(--red)" class="sm-hide">blocked from 10 &amp; 40</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="cap">
+      <div class="c on"><div class="k">Step 1 of 4 · The layout</div><h4>Four networks, one switch.</h4><p>Employees, guests, shared services and building devices each get their own VLAN, all carried over one trunk link. A problem on one can't spread to the others.</p></div>
+      <div class="c"><div class="k">Step 2 of 4 · Routing</div><h4>Traffic still goes where it should.</h4><p>The router passes traffic between the VLANs, and DHCP gives every device an address automatically.</p></div>
+      <div class="c"><div class="k">Step 3 of 4 · Building IoT</div><h4>Lights that notice people.</h4><p>When the motion sensor sees someone, the light on the building network turns on. Empty room, no light.</p></div>
+      <div class="c"><div class="k">Step 4 of 4 · Security</div><h4>Guests stay in their lane.</h4><p>Guests can reach shared services, but an access rule (ACL) blocks them from employee and building devices. Testing logged 8 blocked attempts.</p></div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Network demo steps">
+      <button type="button" role="tab" class="on" aria-selected="true"><i></i>Layout</button>
+      <button type="button" role="tab" aria-selected="false"><i></i>Routing</button>
+      <button type="button" role="tab" aria-selected="false"><i></i>Building IoT</button>
+      <button type="button" role="tab" aria-selected="false"><i></i>Security</button>
+      <button type="button" class="pp" id="pp" aria-label="Pause the demo">Pause</button>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:clamp(32px,5vw,64px)"><div class="wrap after">
+  <div>
+    <div class="stats">
+      <div class="stat"><b class="wide">4</b><span>separate networks (VLANs)</span></div>
+      <div class="stat"><b class="wide">8</b><span>blocked attempts logged by the ACL</span></div>
+    </div>
+    <div class="tags"><span>VLANs</span><span>802.1Q trunking</span><span>Routing between VLANs</span><span>DHCP</span><span>Extended ACLs</span><span>WPA2</span><span>Building IoT</span></div>
+  </div>
+  <div>
+    <div class="vid" data-id="1qJciSFbbCxupJevIK5b8jKkxIycXuuGe">
+      <button type="button" aria-label="Play the smart-office network demo video"><span class="pl"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z" fill="#fff"/></svg></span><span class="vc">Demo · smart-office network</span></button>
+    </div>
+    <a class="vlink" href="https://drive.google.com/file/d/1qJciSFbbCxupJevIK5b8jKkxIycXuuGe/view" target="_blank" rel="noopener">Open video on Google Drive ↗</a>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:clamp(40px,6vw,80px);padding-bottom:0"><div class="wrap">
+  <div class="proj-head" id="robot">
+    <div class="num wide">02</div>
+    <div><h3>Thomas the Tank Robot</h3><div class="meta">Design Lead, team project · University of South Florida · Fall 2022</div></div>
+  </div>
+</div></section>
+
+<!-- ROBOT SEQUENCE -->
+<section class="scene bot" id="bot" aria-label="How the robot comes together, in three steps">
+  <div class="stage">
+    <div class="pic">
+      <svg id="rsvg" viewBox="0 0 900 500" aria-hidden="true">
+        <g style="color:var(--ink)">
+          <ellipse id="shadow" cx="450" cy="474" rx="200" ry="10" fill="currentColor" opacity=".12"/>
+          <g id="draw">
+            <!-- inside parts (end up hidden behind the enclosure) -->
+            <g class="part" data-dx="-270" data-dy="-95">
+              <rect x="368" y="328" width="104" height="56" rx="4" fill="var(--red)"/>
+              <g fill="#fff"><rect x="378" y="338" width="38" height="8"/><rect x="378" y="352" width="24" height="8"/><rect x="434" y="338" width="28" height="36" fill-opacity=".85"/></g>
+              <g class="lbl"><text x="420" y="318" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor">Arduino</text><text x="420" y="402" text-anchor="middle" font-size="13" fill="var(--mute)">the brain</text></g>
+            </g>
+            <g class="part" data-dx="-360" data-dy="40">
+              <rect x="478" y="334" width="64" height="44" rx="4" fill="currentColor"/>
+              <g fill="var(--bg)"><rect x="488" y="344" width="16" height="24"/><rect x="514" y="344" width="16" height="24"/></g>
+              <g class="lbl"><text x="510" y="398" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor">H-bridge</text><text x="510" y="416" text-anchor="middle" font-size="13" fill="var(--mute)">drives the motors</text></g>
+            </g>
+            <!-- 3D-printed enclosure, lifts off -->
+            <g class="part" id="encl" data-dx="0" data-dy="-36">
+              <rect x="425" y="40" width="50" height="54" rx="4" fill="currentColor"/>
+              <path d="M348 419 V315 H319 V220 A129 129 0 0 1 577 220 V315 H558 V419 Z" fill="var(--bg)" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M319 269 H577" stroke="currentColor" stroke-width="3"/>
+              <g class="lbl"><text x="448" y="190" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor">3D-printed enclosure</text><text x="448" y="212" text-anchor="middle" font-size="13" fill="var(--mute)">lifts off for access</text></g>
+            </g>
+            <!-- ultrasonic sensor: the eyes on the front -->
+            <g class="part" data-dx="-300" data-dy="-262">
+              <rect x="380" y="352" width="141" height="50" rx="8" fill="#1f5fae"/>
+              <g fill="var(--part)" stroke="currentColor" stroke-width="4"><circle cx="407" cy="377" r="20"/><circle cx="494" cy="377" r="20"/></g>
+              <g fill="currentColor"><circle cx="407" cy="377" r="8"/><circle cx="494" cy="377" r="8"/></g>
+              <g class="lbl"><text x="451" y="342" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor">Ultrasonic sensor</text><text x="451" y="422" text-anchor="middle" font-size="13" fill="var(--mute)">sees obstacles</text></g>
+            </g>
+            <!-- wheels -->
+            <g class="part" data-dx="460" data-dy="-40">
+              <rect x="270" y="324" width="52" height="146" rx="16" fill="var(--part)" stroke="currentColor" stroke-width="4"/>
+              <path d="M276 360 h40 M276 397 h40 M276 434 h40" stroke="currentColor" stroke-width="2"/>
+            </g>
+            <g class="part" data-dx="230" data-dy="-40">
+              <rect x="578" y="324" width="52" height="146" rx="16" fill="var(--part)" stroke="currentColor" stroke-width="4"/>
+              <path d="M584 360 h40 M584 397 h40 M584 434 h40" stroke="currentColor" stroke-width="2"/>
+              <g class="lbl"><text x="566" y="296" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor">Wheels</text><text x="566" y="314" text-anchor="middle" font-size="13" fill="var(--mute)">front-wheel drive</text></g>
+            </g>
+          </g>
+          <image id="cad" href="robot-cad.png" x="270" y="34" width="361" height="440" preserveAspectRatio="xMidYMid meet" opacity="0"/>
+        </g>
+      </svg>
+      <div class="cadnote" id="cadnote">Final CAD model, front view</div>
+    </div>
+    <div class="cap">
+      <div class="c on"><div class="k">Step 1 of 3 · The brief</div><h4>Under $30. Built in 30 minutes.</h4><p>I turned the customer's needs into weighted specs: a $30 cost cap and a robot a beginner could build in half an hour.</p></div>
+      <div class="c"><div class="k">Step 2 of 3 · The design</div><h4>Every part has one job.</h4><p>The sensor spots obstacles, the Arduino decides, and the H-bridge drives the wheels. It all fits inside a 3D-printed shell with a top that lifts off.</p></div>
+      <div class="c"><div class="k">Step 3 of 3 · The result</div><h4>$23.50, about 22% under budget.</h4><p>When a defective print broke our plan, I reworked the drivetrain to front-wheel drive and kept the robot on track.</p></div>
+    </div>
+    <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:clamp(32px,5vw,64px)"><div class="wrap after">
+  <div>
+    <div class="stats">
+      <div class="stat"><b class="wide">$23.50</b><span>final bill of materials</span></div>
+      <div class="stat"><b class="wide">22%</b><span>under the $30 budget</span></div>
+    </div>
+    <p style="margin-top:28px;color:var(--mute)">As Design Lead, I owned the specs, the parts list and the enclosure design, and kept the team building to the budget and the 30-minute goal.</p>
+    <div class="tags"><span>Arduino</span><span>Ultrasonic sensing</span><span>H-bridge</span><span>3D printing</span><span>Specs &amp; BOM</span></div>
+  </div>
+  <div>
+    <div class="vid" data-id="1B9RTM5QEVb5aJpA_l4XwpyKxj9aqLYaX">
+      <button type="button" aria-label="Play the Thomas the Tank Robot demo video"><span class="pl"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z" fill="#fff"/></svg></span><span class="vc">Demo · Thomas the Tank Robot</span></button>
+    </div>
+    <a class="vlink" href="https://drive.google.com/file/d/1B9RTM5QEVb5aJpA_l4XwpyKxj9aqLYaX/view" target="_blank" rel="noopener">Open video on Google Drive ↗</a>
+  </div>
+</div></section>
+
+<section class="band" id="lab" style="padding-top:clamp(24px,4vw,48px)"><div class="wrap">
+  <div class="sec-h"><h2>Lab work</h2><p>From my coursework at CCNY.</p></div>
+  <div class="proj-head" style="margin-bottom:clamp(28px,4vw,44px)">
+    <div class="num wide">03</div>
+    <div><h3>Public-Address Amplifier</h3><div class="meta">Electrical Engineering Laboratory II · CCNY · Spring 2026</div></div>
+  </div>
+  <ul class="pts" style="max-width:760px">
+    <li><b>Built a working PA system.</b><span>Microphone in, speaker out, using small-signal and Class-B push-pull amplifier stages I tested on the bench.</span></li>
+    <li><b>Checked it against the simulation.</b><span>I measured gain, ripple and frequency response from 10 Hz to 10 kHz, then compared the results with Multisim predictions.</span></li>
+  </ul>
+  <div class="tags"><span>Class-B push-pull</span><span>Oscilloscope</span><span>Multisim</span><span>Frequency response</span></div>
+</div></section>
+
+<section class="band about" id="about" style="padding-top:0"><div class="wrap">
+  <div class="sec-h"><h2>About</h2><p>U.S. citizen · Native English and Arabic speaker · Based in Queens, New York</p></div>
+  <div class="grid">
+    <div>
+      <h3>Education</h3>
+      <dl>
+        <dt>B.E. Electrical Engineering</dt><dd>The City College of New York, Grove School of Engineering · Expected December 2027</dd>
+        <dt>Electrical Engineering coursework</dt><dd>University of South Florida · 2022–2024</dd>
+        <dt>Relevant courses</dt><dd>Communication Theory, Signals and Systems, Digital Signal Processing, Digital Computer Systems, Semiconductor Devices, Electronics Labs</dd>
+      </dl>
+    </div>
+    <div>
+      <h3>Skills</h3>
+      <dl>
+        <dt>Building systems &amp; networking</dt><dd>Building-IoT integration, occupancy-based lighting, VLANs, 802.1Q trunking, routing between VLANs, DHCP, extended ACLs</dd>
+        <dt>Lab &amp; hardware</dt><dd>Oscilloscopes, multimeters, function generators, DC supplies, Arduino, Basys 3 FPGA</dd>
+        <dt>Software</dt><dd>Excel, AutoCAD, MATLAB, Python, C, NI Multisim, LabVIEW</dd>
+      </dl>
+    </div>
+    <div>
+      <h3>Certifications &amp; experience</h3>
+      <dl>
+        <dt>Cloud Computing Fundamentals</dt><dd>IBM SkillsBuild · September 2026<br><a class="red" href="https://www.credly.com/badges/dd706f60-c535-4bc4-a110-b16afaa1ecb3" target="_blank" rel="noopener">Verify credential ↗</a></dd>
+        <dt>Maximize Productivity With AI Tools</dt><dd>Google via Coursera · November 2025</dd>
+        <dt>AP Calculus Tutor</dt><dd>ISC Amman High School, Jordan · 2021–2022. Taught one-on-one, breaking hard ideas into clear steps for each student.</dd>
+      </dl>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <div>
+    <h2>Let's talk</h2>
+    <p style="margin-top:14px">Open to Summer 2027 internships in New York and beyond.</p>
+    <div class="mail">adam.alnadi@gmail.com</div>
+  </div>
+  <div class="btns">
+    <a class="btn p" href="mailto:adam.alnadi@gmail.com">Email me</a>
+    <a class="btn" href="https://www.linkedin.com/in/adam-alnadi-112572253" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="Adam_Alnadi_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+  </div>
+</div></section>
+<footer><div class="wrap">© 2026 Adam Alnadi</div></footer>
+
+<script>
+{
+  // click-to-play videos
+  for (const v of document.querySelectorAll('.vid')) {
+    const b = v.querySelector('button');
+    b.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = 'https://drive.google.com/file/d/' + encodeURIComponent(v.dataset.id) + '/preview';
+      f.allow = 'autoplay; fullscreen';
+      f.allowFullscreen = true;
+      f.title = b.getAttribute('aria-label');
+      v.replaceChildren(f);
+    });
+  }
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const progress = el => { const r = el.getBoundingClientRect(); const t = r.height - innerHeight; return Math.min(1, Math.max(0, -r.top / (t || 1))); };
+  const stepper = (scene, n) => {
+    const caps = [...scene.querySelectorAll('.c')], dots = [...scene.querySelectorAll('.dots i')];
+    let cur = 0;
+    return p => {
+      const s = Math.min(n - 1, Math.floor(p * n));
+      if (s !== cur) { cur = s; caps.forEach((c, i) => c.classList.toggle('on', i === s)); dots.forEach((d, i) => d.classList.toggle('on', i === s)); }
+      return s;
+    };
+  };
+
+  // network demo: plays on its own, steps are clickable
+  const net = document.getElementById('net');
+  const caps = [...net.querySelectorAll('.c')];
+  const tabs = [...net.querySelectorAll('[role=tab]')];
+  const pp = document.getElementById('pp');
+  const wires = [...net.querySelectorAll('.wire')].filter(w => w.style.display !== 'none');
+  const nds = [...net.querySelectorAll('.nd')];
+  const $ = id => document.getElementById(id);
+  const person = $('person'), waves = $('waves'), bulb = $('bulb'), glow = $('bulbGlow');
+  const STEP_MS = 5200;
+  let step = 0, t = reduce ? 1 : 0, playing = !reduce, visible = false, last = 0;
+  const setStep = i => {
+    step = i; t = reduce ? 1 : 0;
+    caps.forEach((c, k) => c.classList.toggle('on', k === i));
+    tabs.forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-selected', k === i); b.querySelector('i').style.width = '0'; });
+    renderNet();
+  };
+  tabs.forEach((b, i) => b.addEventListener('click', () => setStep(i)));
+  pp.addEventListener('click', () => {
+    playing = !playing;
+    pp.textContent = playing ? 'Pause' : 'Play';
+    pp.setAttribute('aria-label', playing ? 'Pause the demo' : 'Play the demo');
+  });
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: 0.35 }).observe(net.querySelector('.pic'));
+  const tick = now => {
+    const dt = last ? now - last : 0; last = now;
+    if (playing && visible) {
+      t += dt / STEP_MS;
+      if (t >= 1) { setStep((step + 1) % 4); }
+      tabs[step].querySelector('i').style.width = (Math.min(1, t) * 100).toFixed(1) + '%';
+      renderNet();
+    }
+    requestAnimationFrame(tick);
+  };
+  if (!reduce) requestAnimationFrame(tick);
+  const renderNet = () => {
+    const p = (step + Math.min(t, 0.999)) / 4;
+    const build = ss(0.0, 0.18, p);
+    wires.forEach((w, i) => { w.style.strokeDasharray = 1; w.style.strokeDashoffset = 1 - ss(i * 0.025, 0.08 + i * 0.025, build * 0.25); });
+    nds.forEach((n, i) => { n.style.opacity = ss(i * 0.04, 0.1 + i * 0.04, build * 0.6).toFixed(2); });
+    // step 2
+    const s2 = ss(0.25, 0.3, p) * (1 - ss(0.47, 0.5, p));
+    $('dhcp').setAttribute('opacity', ss(0.25, 0.32, p).toFixed(2));
+    $('pkRoute').setAttribute('opacity', s2.toFixed(2));
+    // step 3
+    const walk = ss(0.5, 0.64, p);
+    const s3 = ss(0.5, 0.53, p) * (1 - ss(0.72, 0.75, p));
+    person.setAttribute('opacity', s3.toFixed(2));
+    person.setAttribute('transform', `translate(${(900 - 230 * walk).toFixed(1)} -6) scale(.8) translate(0 90)`);
+    const on = walk > 0.95 && s3 > 0.5;
+    waves.setAttribute('opacity', on ? 1 : 0);
+    glow.setAttribute('opacity', on ? 1 : 0);
+    bulb.setAttribute('fill', on ? 'var(--glow)' : 'var(--bg)');
+    // step 4
+    const s4 = ss(0.75, 0.79, p);
+    $('acl').setAttribute('opacity', s4.toFixed(2));
+    $('pkAcl').setAttribute('opacity', s4.toFixed(2));
+    $('deny').setAttribute('opacity', s4.toFixed(2));
+    $('denyN').textContent = String(Math.round(8 * ss(0.77, 0.95, p)));
+  };
+
+  // robot sequence
+  const bot = document.getElementById('bot');
+  const botStep = stepper(bot, 3);
+  const parts = [...bot.querySelectorAll('.part')];
+  const blbls = [...bot.querySelectorAll('#rsvg .lbl')];
+  const encl = $('encl'), cad = $('cad'), draw = $('draw'), cadnote = $('cadnote');
+  const renderBot = () => {
+    const p = reduce ? 1 : progress(bot);
+    botStep(reduce ? 2 : p);
+    const a = ss(0.28, 0.62, p);
+    parts.forEach(g => {
+      const dx = +g.dataset.dx * (1 - a), dy = +g.dataset.dy * (1 - a);
+      g.setAttribute('transform', `translate(${dx.toFixed(1)} ${dy.toFixed(1)})`);
+    });
+    blbls.forEach(l => l.style.opacity = (1 - ss(0.28, 0.4, p)).toFixed(2));
+    encl.style.opacity = (0.4 + 0.6 * ss(0.4, 0.62, p)).toFixed(2);
+    const c = ss(0.66, 0.8, p);
+    cad.setAttribute('opacity', c.toFixed(2));
+    draw.style.opacity = (1 - c).toFixed(2);
+    cadnote.style.opacity = c.toFixed(2);
+  };
+
+  const render = () => { renderBot(); };
+  setStep(0);
+  let raf = 0;
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; render(); }); }, { passive: true });
+  addEventListener('resize', render);
+  render();
+}
+</script>
+</body>
+</html>
